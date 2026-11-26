@@ -1,0 +1,17 @@
+:root { --navy: #034970; --ink-brand: #034970; }
+.hero { background: linear-gradient(125deg, #034970, #082d45); }
+.brand { display: inline-block; background: #fff; padding: 14px 20px; border-radius: 8px; margin-bottom: 26px; }
+.hero .brand img { width: 260px; max-width: 100%; height: auto; margin: 0; }
+label.f, .btn, .sw, .hint, .lane .d, .lane .h, .limitnote, .foot, .tl .ev, .chip, .ft { font-size: .875rem; }
+table.week th { font-size: .875rem; }
+.axis .scale, .lane .t .off, .tl .tag, details.q .a .src { font-size: .8125rem; }
+select { appearance: none; padding-right: 32px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23678094' stroke-width='2'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; max-width: 100%; }
+.row label { max-width: 100%; }
+@media (max-width: 580px) {
+  .hero .brand img { width: 230px; }
+  .hero .in { padding: 24px 18px; }
+  .wrap { padding-left: 16px; padding-right: 16px; }
+  .box { padding: 16px; min-width: 0; }
+  .wa { justify-content: center; white-space: normal; }
+}
+.tabs { overflow-y: hidden; }

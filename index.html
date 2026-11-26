@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nova jornada de trabalho | CNM Contabilidade</title>
+<meta name="description" content="Guia interativo da CNM Contabilidade sobre a nova jornada de 42 horas e as duas folgas semanais: perguntas frequentes e teste de escala.">
+<meta name="robots" content="noindex">
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="cnm.css">
+</head>
+<body>
+<header class="hero">
+  <div class="in">
+    <div>
+      <div class="brand"><img src="assets/cnm-logo.png" alt="CNM Contabilidade" width="937" height="266"></div>
+      <h1>Nova jornada de trabalho: guia interativo</h1>
+      <p>Tire suas dúvidas sobre as 42 horas semanais e as duas folgas, e teste a escala da sua equipe antes de colocá-la em prática.</p>
+    </div>
+    <div class="count" id="count"></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="t-faq" aria-controls="p-faq" aria-selected="true">Perguntas frequentes</button>
+    <button class="tab" role="tab" id="t-sim" aria-controls="p-sim" aria-selected="false">Testar escala</button>
+  </div>
+
+  <section class="panel" id="p-faq" role="tabpanel" aria-labelledby="t-faq">
+    <h2 style="font-size:1.05rem;margin:0 0 14px">Datas importantes</h2>
+    <ol class="tl" id="tl"></ol>
+    <div class="faqtools">
+      <input type="search" id="search" placeholder="Busque por palavra: folga, domingo, hora extra, estagiário…" aria-label="Buscar nas perguntas">
+      <button class="btn" id="openall">Abrir todas</button>
+    </div>
+    <div class="chips" id="chips" aria-label="Filtrar por tema"></div>
+    <div id="faq"></div>
+  </section>
+
+  <section class="panel" id="p-sim" role="tabpanel" aria-labelledby="t-sim" hidden>
+    <div class="grid">
+      <div class="box">
+        <h2>Semana do colaborador</h2>
+        <div class="row">
+          <label class="f">Período
+            <select id="period">
+              <option value="p1">16/12/2026 a 15/12/2027 (42 horas)</option>
+              <option value="p2">A partir de 16/12/2027 (40 horas)</option>
+            </select>
+          </label>
+          <label class="f">Acordo ou convenção coletiva sobre a jornada?
+            <select id="acordo">
+              <option value="nao">Não</option>
+              <option value="sim">Sim</option>
+            </select>
+          </label>
+        </div>
+        <div class="presets" aria-label="Exemplos prontos">
+          <button class="btn" data-preset="cinco">Seg a sex, 8h às 17h24</button>
+          <button class="btn" data-preset="tarde">Seg a sex, 8h36 às 18h</button>
+          <button class="btn" data-preset="sabado">Seg a sáb, folga na quarta</button>
+          <button class="btn" data-preset="limpar">Limpar</button>
+        </div>
+        <div class="days">
+          <table class="week">
+            <thead><tr><th>Dia</th><th>Trabalha?</th><th>Entrada</th><th>Saída</th><th>Intervalo (min)</th><th>Horas</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <button class="btn" id="copy" style="margin-top:12px">Copiar horário de segunda para os dias marcados</button>
+        <p class="hint">As horas do dia são a saída menos a entrada, descontado o intervalo.</p>
+      </div>
+      <div class="box" aria-live="polite">
+        <h2>Resultado</h2>
+        <div id="card"></div>
+        <div class="verdict" id="verdict"></div>
+        <div class="sum" id="sum"></div>
+        <ul class="checks" id="checks"></ul>
+      </div>
+    </div>
+    <p class="foot">O teste verifica as regras gerais da Constituição (Emenda 141/2026), da decisão do STF de 12/11/2026, do Decreto 13.173/2026, da Portaria MTE 2.041/2026 e da CLT. Ele não considera a convenção coletiva da sua categoria, que pode trazer regras próprias, e a decisão do STF é provisória. Antes de adotar a escala, confirme com a CNM Contabilidade.</p>
+  </section>
+
+  <section class="contact" aria-labelledby="ct">
+    <div>
+      <h2 id="ct">Ficou com alguma dúvida?</h2>
+      <p>Fale com a <strong>CNM Contabilidade</strong> pelo WhatsApp. Nossa equipe está à disposição para esclarecer suas dúvidas e orientar sua empresa sobre a jornada de trabalho.</p>
+    </div>
+    <a class="wa" href="https://wa.me/556132727877?text=Ol%C3%A1%2C%20CNM%20Contabilidade!%20Tenho%20uma%20d%C3%BAvida%20sobre%20a%20nova%20jornada%20de%20trabalho." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+      Chamar no WhatsApp
+    </a>
+  </section>
+
+  <div class="ft">Conteúdo informativo, com base na Emenda Constitucional 141/2026, na decisão cautelar do STF nas ADIs 8.041 e 8.042 (12/11/2026), no Decreto 13.173/2026, na Portaria MTE 2.041/2026 e na CLT. Atualizado em 24/11/2026. Não substitui a análise da convenção coletiva da sua categoria nem a orientação para o seu caso. WhatsApp da CNM Contabilidade: (61) 3272-7877.</div>
+</div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
